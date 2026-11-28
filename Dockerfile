@@ -1,18 +1,24 @@
-# Use an official Python 3.10 image from Docker Hub
-FROM python:3.10-slim-buster
+# Python 3.10 on Debian bookworm (buster is end-of-life and its apt repos are gone)
+FROM python:3.10-slim-bookworm
 
-# Set the working directory
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
 WORKDIR /app
 
-# Copy your application code
-COPY . /app
-
-# Install the dependencies
+# Install dependencies first so Docker caches this layer until requirements change
+COPY requirements.txt setup.py pyproject.toml ./
+COPY src/__init__.py ./src/__init__.py
 RUN pip install -r requirements.txt
 
-# Expose the port FastAPI will run on
+# Copy the rest of the application
+COPY . /app
+
 EXPOSE 5000
 
-# Command to run the FastAPI app
+# Container is "healthy" only if the app answers on /health
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5000/health', timeout=4).status==200 else 1)"
+
 CMD ["python3", "app.py"]
-# CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]

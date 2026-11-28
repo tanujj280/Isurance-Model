@@ -98,7 +98,7 @@ Welcome to this MLOps project, designed to demonstrate a robust pipeline for man
 3. Configure S3 Bucket and add access keys in `constants.__init__.py`.
 
 ### Step 13: Model Evaluation and Pushing to S3
-- Create an S3 bucket named `my-model-mlopsproj` in the `us-east-1` region.
+- Create an S3 bucket named `my-model-mlopsproj-tanuj` in the `us-east-1` region.
 - Develop code to push/pull models to/from the S3 bucket in `src.aws_storage` and `entity/s3_estimator.py`.
 
 ---
@@ -122,7 +122,8 @@ Welcome to this MLOps project, designed to demonstrate a robust pipeline for man
    - `AWS_ACCESS_KEY_ID`
    - `AWS_SECRET_ACCESS_KEY`
    - `AWS_DEFAULT_REGION`
-   - `ECR_REPO`
+   - `ECR_REPO` (repository name only, e.g. `vehicle-proj1`)
+   - `MONGODB_URL`
 
 ### Step 17: AWS EC2 and ECR
 1. Set up an EC2 instance for deployment.
@@ -130,8 +131,8 @@ Welcome to this MLOps project, designed to demonstrate a robust pipeline for man
 3. Connect EC2 as a self-hosted runner on GitHub.
 
 ### Step 18: Final Steps
-1. Open the 5080 port on the EC2 instance.
-2. Access the deployed app by visiting `http://<public_ip>:5080`.
+1. Open inbound TCP port **5000** in the EC2 security group.
+2. Access the deployed app at `http://<public_ip>:5000` (health check: `/health`).
 
 ---
 

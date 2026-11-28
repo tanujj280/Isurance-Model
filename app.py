@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
@@ -71,6 +72,11 @@ class DataForm:
         self.Vehicle_Age_lt_1_Year = form.get("Vehicle_Age_lt_1_Year")
         self.Vehicle_Age_gt_2_Years = form.get("Vehicle_Age_gt_2_Years")
         self.Vehicle_Damage_Yes = form.get("Vehicle_Damage_Yes")
+
+# Health check used by Docker HEALTHCHECK and for monitoring (does not touch MongoDB/S3)
+@app.get("/health", tags=["monitoring"])
+async def health():
+    return {"status": "ok"}
 
 # Route to render the main page with the form
 @app.get("/", tags=["authentication"])
